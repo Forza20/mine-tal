@@ -1,0 +1,14 @@
+:root { --font-anthropic-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html, body { margin: 0; background: #0b1016; min-height: 100%; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); -webkit-tap-highlight-color: transparent; }
+.mt-out { font: inherit; font-size: 12px; color: var(--mut); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.lock { position: fixed; inset: 0; background: #0b1016; display: grid; place-items: center; padding: 24px; z-index: 10; font-family: system-ui, sans-serif; color: #e8eef4; }
+.lock[hidden] { display: none; }
+.lock-box { display: grid; gap: 10px; width: min(100%, 320px); justify-items: stretch; text-align: center; }
+.lock-box img { justify-self: center; border-radius: 14px; }
+.lock-box h1 { margin: 0 0 8px; font-size: 26px; font-weight: 650; letter-spacing: -.02em; }
+.lock-box label { text-align: left; font-size: 12px; color: #8c9bab; text-transform: uppercase; letter-spacing: .06em; }
+.lock-box input { font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid #243140; background: #131a22; color: #e8eef4; }
+.lock-box input:focus-visible { outline: 2px solid #338ced; outline-offset: 1px; }
+.lock-box button { font: inherit; font-size: 16px; font-weight: 600; padding: 12px; border-radius: 10px; border: 0; background: #338ced; color: #fff; cursor: pointer; }
+.lock-box p { min-height: 1.4em; margin: 0; font-size: 14px; color: #ff9b9c; }

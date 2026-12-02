@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1016">
+<meta name="robots" content="noindex, nofollow">
+<title>Mine tal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="dash-root">
+<div class="mt">
+  <header class="mt-top">
+    <div>
+      <p class="mt-eyebrow">Peter Bekker · portefølje</p>
+      <h1 id="title">Mine tal</h1>
+    </div>
+    <p class="mt-stamp"><span class="mt-dot" aria-hidden="true"></span><span>Data til <b data-draw="stamp" data-source="kpis" data-field="collected" data-row="0">—</b><span data-fresh="late" hidden> · over 1 døgn gammel</span><span data-fresh="old" hidden> · over 2 døgn gammel</span></span></p>
+  </header>
+
+  <div class="mt-tabs" role="tablist" aria-label="Sider">
+    <button type="button" role="tab" data-tab="tal" aria-selected="true" aria-controls="tab-tal">Tal</button>
+    <button type="button" role="tab" data-tab="ai" aria-selected="false" aria-controls="tab-ai">AI-noter</button>
+  </div>
+
+  <div class="mt-page" id="tab-tal" data-page="tal">
+  <section class="mt-hero" aria-label="Seneste 7 hele dage">
+    <p class="mt-lead">De seneste 7 hele dage (til og med <b data-draw="week-end" data-source="kpis" data-field="weekEnd" data-row="0">—</b>) har hjemmesiden fået <b data-draw="lead-visits" data-source="kpis" data-field="visits7" data-row="0">—</b> besøg, og Math Trail er spillet <b data-draw="lead-sessions" data-source="kpis" data-field="sessions7" data-row="0">—</b> gange af rigtige spillere.</p>
+    <div class="mt-pair">
+      <div><span class="mt-cap">Besøg, 7 hele dage</span><span class="mt-big" data-draw="hero-visits" data-source="kpis" data-field="visits7" data-row="0">—</span><span class="mt-chip" data-draw="chip-visits" data-dir="flat" hidden>—</span><p class="mt-cap">Mål: <b data-draw="goal-visits">—</b> besøg pr. uge</p><div class="mt-goal" data-draw="goal-bar" data-source="kpis"></div></div>
+      <div><span class="mt-cap">Spillede sessioner, 7 hele dage</span><span class="mt-big" data-draw="hero-sessions" data-source="kpis" data-field="sessions7" data-row="0">—</span><span class="mt-chip" data-draw="chip-sessions" data-dir="flat" hidden>—</span></div>
+    </div>
+  </section>
+
+  <section class="mt-sec" aria-labelledby="h-all">
+    <h2 id="h-all">Alle kilder</h2>
+    <div class="mt-cards">
+      <article class="mt-card" id="card-visits" data-toggle="web-panel" style="--c:var(--web)"><p class="mt-name"><i></i>Hjemmeside</p><span class="mt-num" data-draw="visits" data-source="kpis" data-field="visits" data-row="0">—</span><p class="mt-cap">besøg i alt</p><button type="button" class="mt-more" style="color:#7db8f5" aria-expanded="false" aria-controls="web-panel">Besøg pr. side</button><div class="mt-spark" data-draw="spark-visits" data-source="web_daily"></div><p class="mt-note" data-needs="visits" hidden>Mangler GoatCounter-nøgle</p></article>
+    <div class="mt-panel mt-yt" id="web-panel" style="border-top-color:var(--web)" hidden>
+      <h2 id="h-webpages">Besøg på hjemmesiden pr. side og uge</h2>
+      <p class="mt-cap">En person, der besøger to sider, tæller én gang på hver.</p>
+      <div class="mt-multi" data-draw="web-chart" data-source="web_pages">—</div>
+    </div>
+      <article class="mt-card" id="card-sessions" data-toggle="game-panel" style="--c:var(--game)"><p class="mt-name"><i></i>Math Trail spillet</p><span class="mt-num" data-draw="sessions" data-source="kpis" data-field="sessions" data-row="0">—</span><p class="mt-cap">sessioner siden 20. nov., rigtige spillere</p><button type="button" class="mt-more" style="color:#f0b94a" aria-expanded="false" aria-controls="game-panel">Sessioner pr. emne</button><div class="mt-spark" data-draw="spark-sessions" data-source="game_days"></div><p class="mt-note"><b data-draw="q-pct" data-source="quality" data-field="correctPct" data-row="0">—</b> % rigtige · <b data-draw="q-sec" data-source="quality" data-field="secPerAnswer" data-row="0">—</b> sek. pr. svar · <b data-draw="q-aps" data-source="quality" data-field="answersPerSession" data-row="0">—</b> svar pr. session</p></article>
+    <div class="mt-panel mt-yt" id="game-panel" style="border-top-color:var(--game)" hidden>
+      <h2 id="h-topics">Spillede sessioner pr. emne og uge</h2>
+      <p class="mt-cap">En session med flere emner tæller én gang i hvert emne, så emnerne giver tilsammen mere end "Alle sessioner". Dansk tid.</p>
+      <div class="mt-multi" data-draw="game-chart" data-source="topics_weekly">—</div>
+    </div>
+      <article class="mt-card" id="card-installs" data-toggle="inst-panel" style="--c:var(--inst)"><p class="mt-name"><i></i>Math Trail installeret</p><span class="mt-num" data-draw="installs" data-source="kpis" data-field="installs" data-row="0">—</span><p class="mt-cap">installationer, uden iPhone</p><button type="button" class="mt-more" style="color:#f39a6b" aria-expanded="false" aria-controls="inst-panel">Installationer pr. enhed</button><p class="mt-note">Tæller fra 30. nov. 2026</p></article>
+    <div class="mt-panel mt-yt" id="inst-panel" style="border-top-color:var(--inst)" hidden>
+      <h2 id="h-inst">Math Trail-installationer pr. enhed og uge</h2>
+      <p class="mt-cap">Talt fra 30. nov. 2026, uden iPhone. Mobil er enheder med touch som primær styring, også tablets. Installationer fra før opdelingen står som "Ikke opdelt".</p>
+      <div class="mt-multi" data-draw="inst-chart" data-source="installs_weekly">—</div>
+    </div>
+      <article class="mt-card" id="card-forks" data-toggle="git-panel" style="--c:var(--git)"><p class="mt-name"><i></i>Skills forket</p><span class="mt-num" data-draw="forks" data-source="kpis" data-field="forks" data-row="0">—</span><p class="mt-cap">forks på GitHub i alt</p><button type="button" class="mt-more" style="color:#b9adf5" aria-expanded="false" aria-controls="git-panel">Forks pr. repo</button><p class="mt-note">Stjerner i alt: <b data-draw="stars" data-source="kpis" data-field="stars" data-row="0">—</b></p></article>
+    <div class="mt-panel mt-yt" id="git-panel" style="border-top-color:var(--git)" hidden>
+      <h2 id="h-forks">Nye forks pr. repo og uge</h2>
+      <p class="mt-cap">Målingen begyndte <b data-draw="git-since" data-source="forks_weekly" data-field="since" data-row="0">—</b>. En slettet fork trækkes fra i ugen, hvor den forsvinder.</p>
+      <div class="mt-multi" data-draw="git-chart" data-source="forks_weekly">—</div>
+    </div>
+      <article class="mt-card" id="card-youtube" data-toggle="yt-panel" style="--c:var(--yt)"><p class="mt-name"><i></i>YouTube</p><span class="mt-num" data-draw="youtube" data-source="kpis" data-field="youtube" data-row="0">—</span><p class="mt-cap">visninger på kanalen i alt</p><button type="button" class="mt-more" aria-expanded="false" aria-controls="yt-panel">Visninger pr. video</button><p class="mt-note">Abonnenter: <b data-draw="subs" data-source="kpis" data-field="subscribers" data-row="0">—</b></p><p class="mt-note" data-needs="youtube" hidden>Mangler kanal og API-nøgle</p></article>
+    <div class="mt-panel mt-yt" id="yt-panel" hidden>
+      <h2 id="h-yt">YouTube-visninger pr. video og uge</h2>
+      <p class="mt-cap">Målingen pr. video begyndte <b data-draw="yt-since" data-source="yt_videos" data-field="since" data-row="0">—</b>. YouTube oplyser kun samlede tal, så tidligere visninger står som "før" ved tallet i alt.</p>
+      <div class="mt-multi" data-draw="yt-chart" data-source="yt_videos">—</div>
+    </div>
+      <article class="mt-card" id="card-linkedin" data-toggle="li-panel" style="--c:var(--li)"><p class="mt-name"><i></i>LinkedIn</p><span class="mt-num" data-draw="linkedin" data-source="kpis" data-field="linkedin" data-row="0">—</span><p class="mt-cap">klik fra hjemmesiden, ikke profilbesøg</p><button type="button" class="mt-more" style="color:#5fd9be" aria-expanded="false" aria-controls="li-panel">Klik pr. placering</button><p class="mt-note">Tæller fra 30. nov. 2026</p></article>
+    <div class="mt-panel mt-yt" id="li-panel" style="border-top-color:var(--li)" hidden>
+      <h2 id="h-li">LinkedIn-klik pr. placering og uge</h2>
+      <p class="mt-cap">Klik på LinkedIn-links på hjemmesiden, talt fra 30. nov. 2026. Klik fra før opdelingen står som "Ikke opdelt".</p>
+      <div class="mt-multi" data-draw="li-chart" data-source="linkedin_weekly">—</div>
+    </div>
+    </div>
+  </section>
+
+  <section class="mt-grid2">
+    <div class="mt-panel">
+      <h2 id="h-game">Spillede sessioner pr. dag</h2>
+      <p class="mt-legend mt-cap"><span><span class="mt-dash" aria-hidden="true"></span>Snit af de seneste 7 dage</span></p>
+      <div class="mt-chart" data-draw="chart-game" data-source="game_days" style="--c:var(--game)">—</div>
+    </div>
+    <div class="mt-panel">
+      <h2 id="h-web">Besøg på hjemmesiden pr. dag, seneste 30 hele dage</h2>
+      <p class="mt-legend mt-cap"><span><span class="mt-dash" aria-hidden="true"></span>Snit af de seneste 7 dage</span></p>
+      <div class="mt-chart" data-draw="chart-web" data-source="web_daily" style="--c:var(--web)">—</div>
+    </div>
+  </section>
+
+  <section class="mt-grid2">
+    <div class="mt-panel" id="clicks">
+      <h2 id="h-clicks">Klik på hjemmesiden</h2>
+      <p class="mt-cap">Handlinger fra besøgende. "—" betyder, at der endnu ikke er målt et klik.</p>
+      <div class="mt-scroll"><table data-source="clicks" data-row-key="title"><thead><tr><th data-field="title">Handling</th><th class="n" data-field="week">7 hele dage</th><th class="n" data-field="total">I alt</th></tr></thead><tbody data-draw="clicks-rows"></tbody></table></div>
+    </div>
+    <div class="mt-panel" id="refs">
+      <h2 id="h-refs">Trafikkilder, seneste 30 hele dage</h2>
+      <p class="mt-cap">Hvor besøg kommer fra. Summen kan være lidt højere end antal besøg, fordi klik-hændelser kan indgå.</p>
+      <div class="mt-scroll"><table data-source="refs" data-row-key="kilde"><thead><tr><th data-field="kilde">Kilde</th><th class="n" data-field="week">7 hele dage</th><th class="n" data-field="total">30 dage</th></tr></thead><tbody data-draw="refs-rows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="mt-panel" id="traffic-panel" hidden>
+    <h2 id="h-traffic">Trafik på skill-repos, seneste 14 hele dage</h2>
+    <p class="mt-cap">Visninger og kloner fra GitHub. Egne besøg indgår.</p>
+    <div class="mt-scroll"><table data-source="traffic" data-row-key="repo"><thead><tr><th data-field="repo">Repo</th><th class="n" data-field="views">Visninger</th><th class="n" data-field="clones">Kloner</th></tr></thead><tbody data-draw="traffic-rows"></tbody></table></div>
+  </section>
+
+  <section class="mt-panel" id="skills-panel" hidden>
+    <h2 id="h-skills">Skills på GitHub</h2>
+    <p class="mt-legend mt-cap"><span><i style="background:var(--git)"></i>Forks</span><span><i style="background:var(--star)"></i>Stjerner</span></p>
+    <div class="mt-hbars" data-draw="skills-chart" data-source="skills"></div>
+  </section>
+
+  </div>
+
+  <div class="mt-page" id="tab-ai" data-page="ai" hidden>
+  <section class="mt-panel mt-ai" id="ai-noter" aria-labelledby="h-ai">
+    <h2 id="h-ai">AI-noter og anbefalinger</h2>
+    <p class="mt-cap">Noter fra <b data-draw="ai-count" data-source="ai_progress" data-field="photos" data-row="0">—</b> billeder i albummet <a data-album target="_blank" rel="noopener">AI</a>, holdt op mod det nuværende setup. Afkrydset: <b data-draw="ai-done-n" data-source="ai_progress" data-field="done" data-row="0">—</b> af <b data-draw="ai-total" data-source="ai_progress" data-field="total" data-row="0">—</b> anbefalinger.</p>
+    <div class="mt-ai-bar" role="group" aria-label="Vis anbefalinger">
+      <button type="button" data-aigroup="Gør nu" aria-pressed="true">Gør nu</button>
+      <button type="button" data-aigroup="Næste" aria-pressed="false">Næste</button>
+      <button type="button" data-aigroup="Senere" aria-pressed="false">Senere</button>
+      <button type="button" data-aigroup="Spring over" aria-pressed="false">Spring over</button>
+      <button type="button" data-aigroup="" aria-pressed="false">Alle</button>
+    </div>
+    <p class="mt-err" data-ai-unsaved hidden>Afkrydsningen blev ikke gemt.</p>
+    <div class="mt-ai-list" data-draw="ai-recs" data-source="ai_recs ai_done"></div>
+    <details>
+      <summary>Noter til hvert billede</summary>
+      <div class="mt-scroll"><table class="mt-ai-photos" data-source="ai_photos" data-row-key="nr"><thead><tr><th data-field="nr">Nr.</th><th data-field="date">Dato</th><th data-field="topic">Emne</th><th data-field="source">Kilde</th><th data-field="note">Note</th></tr></thead><tbody data-draw="ai-photos"></tbody></table></div>
+    </details>
+  </section>
+  </div>
+
+  <p class="mt-foot">Spiltal kommer fra Supabase og tæller kun rigtige spillere, uden egne tests 25. nov. 2026. Alt samles i GitHub og krypteres, før det lægges ud. Data bygget <span data-built>—</span>. <button type="button" class="mt-out" id="lock-out">Lås appen</button></p>
+</div>
+</div>
+<div class="lock" id="lock" hidden>
+  <form class="lock-box" id="lock-form" autocomplete="on">
+    <img src="icon.svg" alt="" width="64" height="64">
+    <h1>Mine tal</h1>
+    <label for="lock-pw">Adgangskode</label>
+    <input id="lock-pw" type="password" autocomplete="current-password" required>
+    <button type="submit">Lås op</button>
+    <p id="lock-msg" role="status"></p>
+  </form>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" crossorigin="anonymous"></script>
+<script defer src="app.js"></script>
+<script defer src="dashboard.js"></script>
+</body>
+</html>
