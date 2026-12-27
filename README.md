@@ -19,6 +19,9 @@ and keeps the derived key, not the password, in IndexedDB. "Lås appen" at the b
 three Math Trail queries on Supabase (role `stats_reader`, read only), encrypts it all and pushes
 `data.enc.json` here. It runs after each nightly collect and every 6 hours.
 
+"Managerspil prøvet" is the exception: the app asks Supabase for it live each time it opens or comes back
+to the front (`managerproeve_antal`, three counts, no names). The function needs a token that is only in the encrypted data.
+
 ## Changing the dashboard
 
 When the artifact page changes, copy its script into `dashboard.js` and its markup into
