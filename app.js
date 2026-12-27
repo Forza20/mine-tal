@@ -136,7 +136,32 @@
       el.textContent = new Date(payload.built).toLocaleString('da-DK', {dateStyle: 'medium', timeStyle: 'short'});
     });
     render();
+    proeveToken = payload.proeve_token || '';
+    loadProeve();
   }
+
+  // ---------- live number from the manager game ----------
+  // The token comes from the encrypted data. The answer is three counts, no names.
+  const PROEVE_URL = 'https://spihvuokluprvafmchvn.supabase.co/rest/v1/rpc/managerproeve_antal';
+  const PROEVE_KEY = 'sb_publishable_fM3h4M39GRMD7ZpA0x7XWQ_tdsOjxii'; // publishable, also in the game itself
+  let proeveToken = '';
+  async function loadProeve() {
+    if (!proeveToken) { sources.proevespil = notReady('error', 'Koden mangler i data'); render(); return; }
+    try {
+      const res = await fetch(PROEVE_URL, {method: 'POST', headers: {'Content-Type': 'application/json', apikey: PROEVE_KEY},
+        body: JSON.stringify({p_token: proeveToken}), signal: AbortSignal.timeout(10000)});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const row = await res.json();
+      if (!row) throw new Error('Koden blev afvist');
+      sources.proevespil = {status: 'ok', data: [row]};
+    } catch (e) {
+      console.error('proevespil', e);
+      // Keep the last number if a later refresh fails.
+      if (!sources.proevespil || sources.proevespil.status !== 'ok') sources.proevespil = notReady('error', String(e));
+    }
+    render();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && proeveToken) loadProeve(); });
 
   // ---------- unlock flow ----------
   const lock = document.getElementById('lock'), form = document.getElementById('lock-form');

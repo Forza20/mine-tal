@@ -19,6 +19,18 @@ dash.loader('game_topics', {description: 'Finder rækkerne i svaret fra Supabase
   return JSON.parse(m[1]).map((r) => ({day: r.day, topic: r.topic, sessions: Number(r.sessions)}));
 }});
 
+dash.loader('proevespil', {description: 'Finder rækken i svaret fra Supabase.', fn: ({answer}) => {
+  const text = typeof answer === 'string' ? answer : (answer && answer.result);
+  if (typeof text !== 'string') throw new Error((answer && answer.error && answer.error.message) || 'Uventet svar fra Supabase');
+  const m = text.match(/<untrusted-data-[^>]*>\s*(\[[\s\S]*?\])\s*<\/untrusted-data/);
+  if (!m) throw new Error(text.slice(0, 200));
+  return JSON.parse(m[1]).map((r) => ({venner: Number(r.venner), alene: Number(r.alene), draft: Number(r.draft)}));
+}});
+[['proeve-venner', 'venner'], ['proeve-alene', 'alene'], ['proeve-draft', 'draft']].forEach(([name, key]) => dash.draw(name, (el) => {
+  const d = dash.data('proevespil');
+  el.textContent = d.status === 'ok' && d.data[0] ? fmt(d.data[0][key]) : '—';
+}));
+
 dash.calc('web_daily', {title: 'Besøg pr. dag', description: 'De seneste 30 hele kalenderdage fra GoatCounter, dage uden besøg er 0. Dagen for seneste indsamling er ikke med.', inputs: ['daily'], fn: (daily) => {
   const f = d3.utcFormat('%Y-%m-%d'), p = d3.utcParse('%Y-%m-%d');
   const by = new Map(daily.filter((r) => r.metric === 'page_visits').map((r) => [r.date, Number(r.value)]));
