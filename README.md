@@ -10,7 +10,7 @@ and keeps the derived key, not the password, in IndexedDB. "Lås appen" at the b
 |---|---|
 | `index.html`, `dashboard.css`, `dashboard.js` | The artifact page. `dashboard.js` is copied unchanged, except that ticks on the AI tab are kept on the phone. |
 | `app.js` | Unlock, decrypt, and a small copy of the artifact's `dash` API (`data`, `calc`, `draw`, `onData`). |
-| `sw.js`, `manifest.webmanifest`, `icon*` | Install and offline. Bump `CACHE` in `sw.js` when the list of shell files changes. |
+| `sw.js`, `manifest.webmanifest`, `icon*` | Install and offline. Bump `CACHE` in `sw.js` on every change to a shell file, or phones can run a mix of old and new files. |
 | `data.enc.json` | Written by the `Build phone app data` workflow in Forza20/statistik. Never edit by hand. |
 
 ## How the data gets here
