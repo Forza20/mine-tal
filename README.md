@@ -17,7 +17,7 @@ and keeps the derived key, not the password, in IndexedDB. "Lås appen" at the b
 
 `build_app.py` in Forza20/statistik reads `data/daily.csv` and the AI notes, runs the dashboard's
 three Math Trail queries on Supabase (role `stats_reader`, read only), encrypts it all and pushes
-`data.enc.json` here. It runs after each nightly collect and every 6 hours.
+`data.enc.json` here. It runs after each daily collect.
 
 "Managerspil prøvet" is the exception: the app asks Supabase for it live each time it opens or comes back
 to the front (`managerproeve_antal`, three counts, no names). The function needs a token that is only in the encrypted data.
